@@ -75,6 +75,7 @@ days automatically.
 ### Stat rules in short
 
 - Lower is better: seconds for crosswords, guesses for Wordle (a missed Wordle counts as 7, shown as X). Ties share the win.
+- **Daily wins** need at least one opponent. Solo days don't count toward wins, win % or win streaks.
 - **Mini + Midi**: combined time, only for someone who solved both that day.
 - **Sat Mini**: its own category, because the grid is bigger. Mini bests, averages and trends cover Sunday to Friday.
 - **Head-to-head**: *strict* (solving beats not solving) and *both played* (only days both solved). Both start once both players appear in the data.

@@ -45,8 +45,8 @@ class StatsTest(unittest.TestCase):
         self.assertEqual(rec["streak"], {"who": "3", "n": 1})
 
     def test_saturday_mini_is_its_own_category(self):
-        write_day(self.raw, "2026-12-11", person("1", mini=40), [])
-        write_day(self.raw, "2026-12-12", person("1", mini=95), [])  # Saturday
+        write_day(self.raw, "2026-12-11", person("1", mini=40), [person("2", mini=50)])
+        write_day(self.raw, "2026-12-12", person("1", mini=95), [person("2", mini=99)])  # Saturday
         s = self.build()
         self.assertEqual(s["pbs"]["mini"]["1"]["all"]["v"], 40)
         self.assertEqual(s["pbs"]["satmini"]["1"]["all"]["v"], 95)
@@ -98,6 +98,20 @@ class StatsTest(unittest.TestCase):
         write_day(self.raw, "2026-12-11", person("1", mini=30), [])
         st = self.build()["streaks"]["mini"]["1"]["solve"]
         self.assertEqual(st, {"cur": 2, "best": 2})
+
+    def test_solo_days_are_not_wins(self):
+        write_day(self.raw, "2026-12-08", person("1", mini=30), [person("2", mini=40)])
+        write_day(self.raw, "2026-12-09", person("1", mini=30), [person("2")])
+        write_day(self.raw, "2026-12-10", person("1", mini=30), [person("2", mini=40)])
+        s = self.build()
+        by_date = {d["date"]: d for d in s["days"]}
+        self.assertEqual(by_date["2026-12-09"]["winners"]["mini"], [])
+        lb = s["leaderboard"]["mini"]["1"]
+        self.assertEqual((lb["wins"]["all"], lb["played"], lb["winPct"]), (2, 2, 1.0))
+        # The solo day neither extends nor breaks the win streak.
+        self.assertEqual(s["streaks"]["mini"]["1"]["win"], {"cur": 2, "best": 2})
+        # Strict head-to-head still counts showing up.
+        self.assertEqual(s["h2h"]["1|2"]["mini"]["strict"], {"w": 3, "l": 0, "t": 0})
 
     def test_ties_share_the_win(self):
         write_day(self.raw, "2026-12-08", person("1", mini=30), [person("2", mini=30), person("3", mini=31)])

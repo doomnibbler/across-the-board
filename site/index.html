@@ -156,7 +156,7 @@ footer summary { cursor: pointer; }
   <footer>
     <details>
       <summary>How the numbers work</summary>
-      <p>Lower is better everywhere: seconds for crosswords, guesses for Wordle (a missed Wordle counts as 7 and shows as X). Ties share the win.</p>
+      <p>Lower is better everywhere: seconds for crosswords, guesses for Wordle (a missed Wordle counts as 7 and shows as X). Ties share the win, and a win needs at least one opponent: days when only one person played don't count toward wins, win % or win streaks.</p>
       <p><b>Mini + Midi</b> adds both times and only counts days someone solved both. <b>Sat Mini</b> is its own category because Saturday's grid is bigger, so Mini bests, averages and trends cover Sunday to Friday.</p>
       <p><b>Head-to-head</b> keeps two records. <i>Strict</i>: solving beats not solving, and days neither of you played don't count. <i>Both played</i>: only days you both solved. Records start once both players appear in the data.</p>
       <p>Streaks don't break until a day is actually missed, so today's puzzle won't reset anyone before they've played. Weeks start on Monday, Eastern time. Elo starts everyone at 1500 and updates daily from every pair who both played.</p>
@@ -449,7 +449,7 @@ function renderDay() {
 }
 
 function renderStandings() {
-  const sec = head(document.getElementById("standings"), "Standings", `${scopeLabel()} · wins count days with the best time, ties included`);
+  const sec = head(document.getElementById("standings"), "Standings", `${scopeLabel()} · a win is the day's best time against at least one opponent; ties count`);
   const lb = S.leaderboard[scope] || {}, av = S.averages[scope] || {}, pb = S.pbs[scope] || {}, elo = (S.elo[scope] || {}).current || {};
   const w = isWordle(scope);
   const ids = S.players.map(p => p.id).filter(id => (lb[id] && lb[id].played) || (av[id] && av[id].count));

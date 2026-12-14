@@ -7,6 +7,8 @@ House rules
 -----------
 * Lower is better everywhere: seconds for crosswords, guesses for Wordle
   (a failed Wordle scores 7, shown as "X").
+* A daily win needs at least two people to have played. Solo days don't
+  count toward wins, win % or win streaks.
 * "combined" = Mini + Midi seconds, only for someone who solved both that day.
 * Saturday Minis are a bigger grid, so they are also their own category
   ("satmini"). Personal bests, averages, trends and records for "mini" mean
@@ -131,6 +133,10 @@ def all_dates(first: str, last: str) -> list[str]:
 # --------------------------------------------------------------------------- stats
 
 def winners(game: str, scores: dict) -> list[str]:
+    """Best score of the day. A win needs an opponent: if only one person
+    played, nobody wins that day."""
+    if len(scores) < 2:
+        return []
     eligible = {pid: s for pid, s in scores.items() if counts_as_solved(game, s)}
     if not eligible:
         return []
@@ -333,7 +339,10 @@ def streaks(days, pids, starts, last_date):
                 flags = {
                     "solve": solved,
                     "gold": solved and bool(score.get("gold")) if game != "wordle" else None,
-                    "win": pid in winners(game, scores) if scores else None,
+                    # Nobody played, or this player played alone: no contest,
+                    # so the day doesn't count either way.
+                    "win": None if not scores or (len(scores) < 2 and score is not None)
+                    else pid in winners(game, scores),
                 }
                 for kind, ok in flags.items():
                     if ok is None:
@@ -370,6 +379,8 @@ def leaderboard(days, pids, windows):
         per_player = {pid: {"wins": {"all": 0, "week": 0, "month": 0}, "played": 0, "outright": 0} for pid in pids}
         for date, day in days.items():
             scores = day[game]
+            if len(scores) < 2:
+                continue  # no opponent, no contest
             for pid in scores:
                 if pid in per_player:
                     per_player[pid]["played"] += 1
