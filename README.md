@@ -80,7 +80,7 @@ days automatically.
 - **Sat Mini**: its own category, because the grid is bigger. Mini bests, averages and trends cover Sunday to Friday.
 - **Head-to-head**: *strict* (solving beats not solving) and *both played* (only days both solved). Both start once both players appear in the data.
 - **Streaks**: an unplayed latest day doesn't break a streak yet, since tomorrow's puzzle comes out the evening before.
-- **Weeks** start Monday, Eastern time. **Elo** starts at 1500 and updates daily from every pair who both played.
+- **Weeks** start Monday, Eastern time.
 
 ## Working on it locally
 

@@ -136,12 +136,6 @@ class StatsTest(unittest.TestCase):
         self.assertEqual(pb["all"]["v"], 20)
         self.assertEqual(pb["history"], [["2026-12-13", 20]])
 
-    def test_elo_rewards_the_winner(self):
-        write_day(self.raw, "2026-12-08", person("1", mini=30), [person("2", mini=40)])
-        cur = self.build()["elo"]["mini"]["current"]
-        self.assertGreater(cur["1"], 1500)
-        self.assertLess(cur["2"], 1500)
-
     def test_names_follow_latest_file(self):
         write_day(self.raw, "2026-12-08", person("1", mini=30), [])
         later = person("1", mini=30)

@@ -12,7 +12,7 @@ House rules
 * "combined" = Mini + Midi seconds, only for someone who solved both that day.
 * Saturday Minis are a bigger grid, so they are also their own category
   ("satmini"). Personal bests, averages, trends and records for "mini" mean
-  Sunday-Friday. Daily wins, head-to-heads, Elo and streaks for "mini" use
+  Sunday-Friday. Daily wins, head-to-heads and streaks for "mini" use
   every Mini (everyone plays the same puzzle); "satmini" has its own
   Saturday-only versions of those too.
 * Head-to-head has two records:
@@ -39,8 +39,6 @@ TZ = ZoneInfo("America/New_York")
 GAMES = ("mini", "midi", "combined", "wordle")
 CATEGORIES = ("mini", "satmini", "midi", "combined", "wordle")
 WORDLE_FAIL = 7
-ELO_START = 1500.0
-ELO_K = 24.0
 ROLLING_N = 7
 TOP_N = 10
 
@@ -401,33 +399,6 @@ def leaderboard(days, pids, windows):
     return out
 
 
-def elo(days, pids):
-    out = {}
-    for game in CATEGORIES:
-        rating = {pid: ELO_START for pid in pids}
-        history = {pid: [] for pid in pids}
-        for date in sorted(days):
-            scores = {pid: s for pid, s in days[date][game].items() if pid in rating}
-            if len(scores) < 2:
-                continue
-            delta = defaultdict(float)
-            k = ELO_K / (len(scores) - 1)
-            for a, b in combinations(scores, 2):
-                va, vb = value(game, scores[a]), value(game, scores[b])
-                actual = 1.0 if va < vb else 0.0 if va > vb else 0.5
-                expected = 1 / (1 + 10 ** ((rating[b] - rating[a]) / 400))
-                delta[a] += k * (actual - expected)
-                delta[b] -= k * (actual - expected)
-            for pid, d in delta.items():
-                rating[pid] += d
-                history[pid].append([date, round(rating[pid])])
-        out[game] = {
-            "current": {pid: round(r) for pid, r in rating.items() if history[pid]},
-            "history": {pid: h for pid, h in history.items() if h},
-        }
-    return out
-
-
 def rolling(days, pids):
     out = {}
     for category in CATEGORIES:
@@ -538,7 +509,6 @@ def build(raw_dir: Path, ref: dt.date | None = None) -> dict:
         "weekday": weekday_means(days, pids),
         "wordleDist": wordle_distribution(days, pids),
         "streaks": streaks(days, pids, starts, last_date),
-        "elo": elo(days, pids),
         "rolling": rolling(days, pids),
         "records": records(days, set(pids)),
     }

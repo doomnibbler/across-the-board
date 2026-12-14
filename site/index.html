@@ -148,7 +148,6 @@ footer summary { cursor: pointer; }
   <section class="card" id="pbs"></section>
   <section class="card" id="streaks"></section>
   <section class="card" id="trend"></section>
-  <section class="card" id="elo"></section>
   <section class="card" id="weekday"></section>
   <section class="card" id="wdist"></section>
   <section class="card" id="records"></section>
@@ -159,7 +158,7 @@ footer summary { cursor: pointer; }
       <p>Lower is better everywhere: seconds for crosswords, guesses for Wordle (a missed Wordle counts as 7 and shows as X). Ties share the win, and a win needs at least one opponent: days when only one person played don't count toward wins, win % or win streaks.</p>
       <p><b>Mini + Midi</b> adds both times and only counts days someone solved both. <b>Sat Mini</b> is its own category because Saturday's grid is bigger, so Mini bests, averages and trends cover Sunday to Friday.</p>
       <p><b>Head-to-head</b> keeps two records. <i>Strict</i>: solving beats not solving, and days neither of you played don't count. <i>Both played</i>: only days you both solved. Records start once both players appear in the data.</p>
-      <p>Streaks don't break until a day is actually missed, so today's puzzle won't reset anyone before they've played. Weeks start on Monday, Eastern time. Elo starts everyone at 1500 and updates daily from every pair who both played.</p>
+      <p>Streaks don't break until a day is actually missed, so today's puzzle won't reset anyone before they've played. Weeks start on Monday, Eastern time.</p>
     </details>
   </footer>
 </main>
@@ -449,17 +448,16 @@ function renderDay() {
 
 function renderStandings() {
   const sec = head(document.getElementById("standings"), "Standings", `${scopeLabel()} · a win is the day's best time against at least one opponent; ties count`);
-  const lb = S.leaderboard[scope] || {}, av = S.averages[scope] || {}, pb = S.pbs[scope] || {}, elo = (S.elo[scope] || {}).current || {};
+  const lb = S.leaderboard[scope] || {}, av = S.averages[scope] || {}, pb = S.pbs[scope] || {};
   const w = isWordle(scope);
   const ids = S.players.map(p => p.id).filter(id => (lb[id] && lb[id].played) || (av[id] && av[id].count));
   ids.sort((a, b) => (lb[b]?.wins.all ?? 0) - (lb[a]?.wins.all ?? 0));
-  const headers = ["Player", "Week", "Month", "All-time wins", "Win %", w ? "Avg guesses" : "Avg", "Last 30 days", "Best", ...(w ? ["Solved"] : []), "Elo"];
+  const headers = ["Player", "Week", "Month", "All-time wins", "Win %", w ? "Avg guesses" : "Avg", "Last 30 days", "Best", ...(w ? ["Solved"] : [])];
   const rows = ids.map(id => [
     nameCell(id), lb[id]?.wins.week ?? 0, lb[id]?.wins.month ?? 0, lb[id]?.wins.all ?? 0,
     lb[id]?.winPct != null ? Math.round(lb[id].winPct * 100) + "%" : "—",
     fmt(scope, av[id]?.mean), fmt(scope, av[id]?.last30), fmt(scope, pb[id]?.all?.v),
     ...(w ? [av[id]?.winRate != null ? Math.round(av[id].winRate * 100) + "%" : "—"] : []),
-    elo[id] ?? "—",
   ]);
   sec.append(el("div", { class: "scroll-x" }, el("table", null,
     el("thead", null, el("tr", null, headers.map((h, i) => el("th", { class: i ? "num" : null, text: h })))),
@@ -547,23 +545,11 @@ function renderTrend() {
   const ids = S.players.map(p => p.id).filter(id => roll[id] && roll[id].length);
   const series = ids.filter(id => !hidden.has(id)).map(id => ({ id, label: player(id).name, color: color(id), points: roll[id].filter(p => p[0] >= since) }));
   sec.append(el("div", { class: "row", style: "margin-bottom:10px;flex-wrap:wrap" },
-    seg([["30", "30d"], ["90", "90d"], ["365", "1y"], ["all", "All"]], trendRange, v => { trendRange = v; renderTrend(); renderElo(); })));
-  if (ids.length > 1) sec.append(legend(ids, { toggle: () => { renderTrend(); renderElo(); } }));
+    seg([["30", "30d"], ["90", "90d"], ["365", "1y"], ["all", "All"]], trendRange, v => { trendRange = v; renderTrend(); })));
+  if (ids.length > 1) sec.append(legend(ids, { toggle: () => renderTrend() }));
   sec.append(lineChart(series, { fmtY: v => fmt(scope, v), yLabel: "Rolling average", timeAxis: !isWordle(scope) }));
   const dates = [...new Set(series.flatMap(s => s.points.map(p => p[0])))].sort().reverse().slice(0, 60);
   sec.append(tableView(["Date", ...series.map(s => s.label)], dates.map(d => [fmtDate(d, { year: "numeric" }), ...series.map(s => { const p = s.points.find(q => q[0] === d); return p ? fmt(scope, p[1]) : ""; })])));
-}
-
-function renderElo() {
-  const sec = head(document.getElementById("elo"), "Elo rating", `${scopeLabel()} · everyone starts at 1500; beating someone rated higher earns more`);
-  const hist = (S.elo[scope] || {}).history || {};
-  const since = sinceDate(trendRange);
-  const ids = S.players.map(p => p.id).filter(id => hist[id]);
-  if (ids.length < 2) { sec.append(el("div", { class: "empty", text: "Needs at least two players with shared days." })); return; }
-  const series = ids.filter(id => !hidden.has(id)).map(id => ({ id, label: player(id).name, color: color(id), points: hist[id].filter(p => p[0] >= since) }));
-  sec.append(legend(ids, { toggle: () => { renderTrend(); renderElo(); } }));
-  sec.append(lineChart(series, { fmtY: v => String(Math.round(v)), yLabel: "Elo rating" }));
-  sec.append(tableView(["Player", "Rating now"], ids.map(id => [player(id).name, String((S.elo[scope].current || {})[id] ?? "—")])));
 }
 
 function renderWeekday() {
@@ -637,7 +623,7 @@ function renderHistory() {
 
 function renderScoped() {
   renderTabs(); renderStandings(); renderH2H(); renderPBs(); renderStreaks();
-  renderTrend(); renderElo(); renderWeekday(); renderWordleDist(); renderRecords(); renderHistory();
+  renderTrend(); renderWeekday(); renderWordleDist(); renderRecords(); renderHistory();
 }
 
 function render() {
