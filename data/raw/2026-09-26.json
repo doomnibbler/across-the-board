@@ -1,0 +1,108 @@
+{
+ "fetchedAt": "2026-12-14T20:15:40+00:00",
+ "printDate": "2026-09-26",
+ "response": {
+  "data": {
+   "user": {
+    "friends": {
+     "edges": [
+      {
+       "node": {
+        "gameScores": {
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 123
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 93
+         },
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 140
+         },
+         "wordle": {
+          "numGuesses": 3,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "Erica"
+        },
+        "regiId": "81688723",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Characters-2.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      },
+      {
+       "node": {
+        "gameScores": {
+         "connections": null,
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 335
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 186
+         },
+         "spellingBee": null,
+         "wordle": {
+          "numGuesses": 4,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "MelC"
+        },
+        "regiId": "125474715",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Games-10.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      }
+     ]
+    },
+    "gameScores": {
+     "connections": null,
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 137
+     },
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 86
+     },
+     "spellingBee": null,
+     "wordle": null
+    },
+    "profile": {
+     "gamesUsername": "Bea",
+     "username": null
+    },
+    "regiId": "76162579",
+    "setting": {
+     "games": {
+      "avatar": {
+       "value": "/Games-7.png"
+      }
+     }
+    }
+   }
+  }
+ }
+}

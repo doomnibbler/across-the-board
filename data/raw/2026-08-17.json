@@ -1,0 +1,105 @@
+{
+ "fetchedAt": "2026-12-14T20:16:19+00:00",
+ "printDate": "2026-08-17",
+ "response": {
+  "data": {
+   "user": {
+    "friends": {
+     "edges": [
+      {
+       "node": {
+        "gameScores": {
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 130
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 34
+         },
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 115
+         },
+         "wordle": {
+          "numGuesses": 6,
+          "win": false
+         }
+        },
+        "profile": {
+         "gamesUsername": "Erica"
+        },
+        "regiId": "81688723",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Characters-2.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      },
+      {
+       "node": {
+        "gameScores": {
+         "connections": null,
+         "crosswordMidi": null,
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 84
+         },
+         "spellingBee": null,
+         "wordle": null
+        },
+        "profile": {
+         "gamesUsername": "MelC"
+        },
+        "regiId": "125474715",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Games-10.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      }
+     ]
+    },
+    "gameScores": {
+     "connections": null,
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 159
+     },
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 38
+     },
+     "spellingBee": null,
+     "wordle": {
+      "numGuesses": 2,
+      "win": true
+     }
+    },
+    "profile": {
+     "gamesUsername": "Bea",
+     "username": null
+    },
+    "regiId": "76162579",
+    "setting": {
+     "games": {
+      "avatar": {
+       "value": "/Games-7.png"
+      }
+     }
+    }
+   }
+  }
+ }
+}

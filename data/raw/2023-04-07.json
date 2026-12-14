@@ -1,0 +1,93 @@
+{
+ "fetchedAt": "2026-12-14T20:37:04+00:00",
+ "printDate": "2023-04-07",
+ "response": {
+  "data": {
+   "user": {
+    "friends": {
+     "edges": [
+      {
+       "node": {
+        "gameScores": {
+         "connections": null,
+         "crosswordMidi": null,
+         "crosswordMini": null,
+         "spellingBee": null,
+         "wordle": {
+          "numGuesses": 4,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "Erica"
+        },
+        "regiId": "81688723",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Characters-2.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      },
+      {
+       "node": {
+        "gameScores": {
+         "connections": null,
+         "crosswordMidi": null,
+         "crosswordMini": null,
+         "spellingBee": null,
+         "wordle": null
+        },
+        "profile": {
+         "gamesUsername": "MelC"
+        },
+        "regiId": "125474715",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Games-10.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      }
+     ]
+    },
+    "gameScores": {
+     "connections": null,
+     "crosswordMidi": null,
+     "crosswordMini": null,
+     "spellingBee": null,
+     "wordle": {
+      "numGuesses": 3,
+      "win": true
+     }
+    },
+    "profile": {
+     "gamesUsername": "Bea",
+     "username": null
+    },
+    "regiId": "76162579",
+    "setting": {
+     "games": {
+      "avatar": {
+       "value": "/Games-7.png"
+      }
+     }
+    }
+   }
+  },
+  "errors": [
+   {
+    "message": "GetGameStats.getGameScoresWorker:FetchPuzzleIDByPrintDate : Regi [76162579], Game: [connections], PrintDate: [2023-04-07], Error: [no puzzledata found for print date]"
+   },
+   {
+    "message": "GetGameStats.getGameScoresWorker:FetchPuzzleIDByPrintDate : Regi [76162579], Game: [crossword_midi], PrintDate: [2023-04-07], Error: [no puzzledata found for print date]"
+   }
+  ]
+ }
+}

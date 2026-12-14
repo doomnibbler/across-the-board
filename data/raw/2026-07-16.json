@@ -1,0 +1,115 @@
+{
+ "fetchedAt": "2026-12-14T20:16:53+00:00",
+ "printDate": "2026-07-16",
+ "response": {
+  "data": {
+   "user": {
+    "friends": {
+     "edges": [
+      {
+       "node": {
+        "gameScores": {
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 141
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 52
+         },
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 166
+         },
+         "wordle": {
+          "numGuesses": 3,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "Erica"
+        },
+        "regiId": "81688723",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Characters-2.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      },
+      {
+       "node": {
+        "gameScores": {
+         "connections": {
+          "numMistakes": 3
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 310
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 217
+         },
+         "spellingBee": null,
+         "wordle": {
+          "numGuesses": 5,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "MelC"
+        },
+        "regiId": "125474715",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Games-10.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      }
+     ]
+    },
+    "gameScores": {
+     "connections": {
+      "numMistakes": 1
+     },
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 100
+     },
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 29
+     },
+     "spellingBee": null,
+     "wordle": {
+      "numGuesses": 3,
+      "win": true
+     }
+    },
+    "profile": {
+     "gamesUsername": "Bea",
+     "username": null
+    },
+    "regiId": "76162579",
+    "setting": {
+     "games": {
+      "avatar": {
+       "value": "/Games-7.png"
+      }
+     }
+    }
+   }
+  }
+ }
+}

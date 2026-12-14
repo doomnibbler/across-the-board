@@ -1,0 +1,101 @@
+{
+ "fetchedAt": "2026-12-14T20:20:19+00:00",
+ "printDate": "2025-12-20",
+ "response": {
+  "data": {
+   "user": {
+    "friends": {
+     "edges": [
+      {
+       "node": {
+        "gameScores": {
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": null,
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 55
+         },
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 370
+         },
+         "wordle": {
+          "numGuesses": 4,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "Erica"
+        },
+        "regiId": "81688723",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Characters-2.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      },
+      {
+       "node": {
+        "gameScores": {
+         "connections": null,
+         "crosswordMidi": null,
+         "crosswordMini": null,
+         "spellingBee": null,
+         "wordle": null
+        },
+        "profile": {
+         "gamesUsername": "MelC"
+        },
+        "regiId": "125474715",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Games-10.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      }
+     ]
+    },
+    "gameScores": {
+     "connections": null,
+     "crosswordMidi": null,
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 60
+     },
+     "spellingBee": null,
+     "wordle": {
+      "numGuesses": 4,
+      "win": true
+     }
+    },
+    "profile": {
+     "gamesUsername": "Bea",
+     "username": null
+    },
+    "regiId": "76162579",
+    "setting": {
+     "games": {
+      "avatar": {
+       "value": "/Games-7.png"
+      }
+     }
+    }
+   }
+  },
+  "errors": [
+   {
+    "message": "GetGameStats.getGameScoresWorker:FetchPuzzleIDByPrintDate : Regi [76162579], Game: [crossword_midi], PrintDate: [2025-12-20], Error: [no puzzledata found for print date]"
+   }
+  ]
+ }
+}
