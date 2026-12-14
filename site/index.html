@@ -454,12 +454,12 @@ function renderStandings() {
   const w = isWordle(scope);
   const ids = S.players.map(p => p.id).filter(id => (lb[id] && lb[id].played) || (av[id] && av[id].count));
   ids.sort((a, b) => (lb[b]?.wins.all ?? 0) - (lb[a]?.wins.all ?? 0));
-  const headers = ["Player", "Week", "Month", "All-time wins", "Win %", w ? "Avg guesses" : "Avg", "Last 30 days", w ? "Best" : "Best", w ? "Solved" : "★ clean", "Elo"];
+  const headers = ["Player", "Week", "Month", "All-time wins", "Win %", w ? "Avg guesses" : "Avg", "Last 30 days", "Best", ...(w ? ["Solved"] : []), "Elo"];
   const rows = ids.map(id => [
     nameCell(id), lb[id]?.wins.week ?? 0, lb[id]?.wins.month ?? 0, lb[id]?.wins.all ?? 0,
     lb[id]?.winPct != null ? Math.round(lb[id].winPct * 100) + "%" : "—",
     fmt(scope, av[id]?.mean), fmt(scope, av[id]?.last30), fmt(scope, pb[id]?.all?.v),
-    w ? (av[id]?.winRate != null ? Math.round(av[id].winRate * 100) + "%" : "—") : (av[id]?.goldRate != null ? Math.round(av[id].goldRate * 100) + "%" : "—"),
+    ...(w ? [av[id]?.winRate != null ? Math.round(av[id].winRate * 100) + "%" : "—"] : []),
     elo[id] ?? "—",
   ]);
   sec.append(el("div", { class: "scroll-x" }, el("table", null,
@@ -526,8 +526,7 @@ function renderStreaks() {
   const st = S.streaks[scope] || {};
   const ids = S.players.map(p => p.id).filter(id => st[id]);
   if (!ids.length) { sec.append(el("div", { class: "empty", text: "No results yet." })); return; }
-  const w = isWordle(scope);
-  const cols = w ? [["solve", "Solved"], ["win", "Daily wins"]] : [["solve", "Solved"], ["gold", "★ Clean"], ["win", "Daily wins"]];
+  const cols = [["solve", "Solved"], ["win", "Daily wins"]];
   const show = x => el("span", null, el("b", { text: x.cur }), el("span", { class: "muted", text: " / " + x.best }));
   sec.append(el("div", { class: "scroll-x" }, el("table", null,
     el("thead", null, el("tr", null, el("th", { text: "Player" }), cols.map(([, l]) => el("th", { class: "num", text: l })))),
