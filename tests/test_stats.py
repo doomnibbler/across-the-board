@@ -113,6 +113,14 @@ class StatsTest(unittest.TestCase):
         # Strict head-to-head still counts showing up.
         self.assertEqual(s["h2h"]["1|2"]["mini"]["strict"], {"w": 3, "l": 0, "t": 0})
 
+    def test_records_are_kept_per_pair(self):
+        write_day(self.raw, "2026-12-08", person("1", mini=30), [person("2", mini=40), person("3", mini=200)])
+        write_day(self.raw, "2026-12-09", person("1", mini=30), [person("2", mini=30)])
+        pairs = self.build()["records"]["pairs"]
+        self.assertEqual(pairs["1|2"]["mini"]["blowouts"][0]["margin"], 10)
+        self.assertEqual(pairs["1|2"]["mini"]["closest"][0]["date"], "2026-12-09")
+        self.assertEqual(pairs["1|3"]["mini"]["blowouts"][0]["margin"], 170)
+
     def test_ties_share_the_win(self):
         write_day(self.raw, "2026-12-08", person("1", mini=30), [person("2", mini=30), person("3", mini=31)])
         s = self.build()

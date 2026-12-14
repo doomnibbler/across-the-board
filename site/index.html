@@ -441,7 +441,6 @@ function renderDay() {
         return el("div", { class: "result" + (sc ? "" : " dnf") },
           el("span", { class: "crown", "aria-label": winners.has(id) ? "winner" : null, text: winners.has(id) ? "👑" : "" }),
           badge(id), el("span", { class: "name", text: player(id).name }),
-          sc && sc.gold ? el("span", { class: "star", title: "Gold star: no checks or reveals", "aria-label": "gold star", text: "★" }) : null,
           el("span", { class: "val", text: valText }));
       }));
   });
@@ -474,7 +473,7 @@ function renderH2H() {
   if (ids.length < 2) { sec.append(el("div", { class: "empty", text: "Add a friend to see head-to-heads." })); return; }
   if (!ids.includes(pairA)) pairA = ids[0];
   if (!ids.includes(pairB) || pairB === pairA) pairB = ids.find(i => i !== pairA);
-  const pick = (val, onChange) => el("select", { onchange: e => { onChange(e.target.value); renderH2H(); }, "aria-label": "Player" },
+  const pick = (val, onChange) => el("select", { onchange: e => { onChange(e.target.value); renderH2H(); renderRecords(); }, "aria-label": "Player" },
     ids.map(id => el("option", { value: id, selected: id === val, text: player(id).name })));
   sec.append(el("div", { class: "h2h-pick" },
     pick(pairA, v => { pairA = v; if (pairB === v) pairB = ids.find(i => i !== v); }), el("span", { class: "muted", text: "vs" }),
@@ -597,11 +596,15 @@ function renderWordleDist() {
 }
 
 function renderRecords() {
-  const sec = head(document.getElementById("records"), "Records", scopeLabel());
   const r = S.records;
   const fast = (r.fastest[scope] || []);
-  const blow = (r.blowouts[scope] || []);
-  const close = (r.closest[scope] || []);
+  const ids = S.players.map(p => p.id);
+  const hasPair = ids.length > 1 && pairA && pairB && pairA !== pairB;
+  const pairRec = hasPair ? ((r.pairs || {})[[pairA, pairB].sort().join("|")] || {})[scope] || {} : {};
+  const blow = pairRec.blowouts || [];
+  const close = pairRec.closest || [];
+  const sec = head(document.getElementById("records"), "Records",
+    scopeLabel() + (hasPair ? ` · biggest wins and photo finishes for ${player(pairA).name} vs ${player(pairB).name}, from the head-to-head picks` : ""));
   const list = (title, items, row) => el("div", null, el("h3", { text: title }), items.length ? items.map(row) : el("div", { class: "muted small", text: "Nothing yet." }));
   sec.append(el("div", { class: "records" },
     list(isWordle(scope) ? "Fewest guesses" : "Fastest solves", fast, (x, i) => el("div", { class: "rec" },
@@ -610,7 +613,7 @@ function renderRecords() {
       badge(x.winner), el("span", { text: `${player(x.winner).name} over ${player(x.loser).name}` }), el("span", { class: "v", text: "+" + fmtMargin(scope, x.margin) }), el("span", { class: "d", text: fmtShort(x.date) }))),
     list("Photo finishes", close, x => el("div", { class: "rec" },
       x.winner ? badge(x.winner) : el("span", { class: "badge", style: "background:var(--tie)", text: "=" }),
-      el("span", { text: x.winner ? `${player(x.winner).name} by ${fmtMargin(scope, x.margin)}` : `${x.players.map(p => player(p).name).join(" & ")} tied` }),
+      el("span", { text: x.winner ? `${player(x.winner).name} by ${fmtMargin(scope, x.margin)}` : `Tied at ${fmt(scope, x.v)}` }),
       el("span", { class: "d", text: fmtShort(x.date) })))));
 }
 
@@ -626,7 +629,7 @@ function renderHistory() {
       const win = new Set(d.winners[g] || []);
       return el("tr", null, el("td", { text: fmtDate(d.date, { weekday: "short" }) }), ids.map(id => {
         const sc = d[g][id]; const v = scoreVal(g, sc);
-        return el("td", { class: "num" }, sc ? el("span", null, win.has(id) ? "👑 " : "", el("span", { style: win.has(id) ? "font-weight:700" : null, text: g === "wordle" ? (sc.win ? sc.g : "X") : fmt(g, v) }), sc.gold ? el("span", { class: "star", text: " ★" }) : null) : el("span", { class: "muted", text: "—" }));
+        return el("td", { class: "num" }, sc ? el("span", null, win.has(id) ? "👑 " : "", el("span", { style: win.has(id) ? "font-weight:700" : null, text: g === "wordle" ? (sc.win ? sc.g : "X") : fmt(g, v) })) : el("span", { class: "muted", text: "—" }));
       }));
     })))));
   if (rows.length > historyShown) sec.append(el("button", { class: "more", type: "button", onclick: () => { historyShown += 42; renderHistory(); }, text: `Show more (${rows.length - historyShown} older)` }));

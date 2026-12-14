@@ -463,24 +463,30 @@ def records(days, pids):
         rows.sort(key=lambda r: (r["v"], r["date"]))
         fastest[category] = rows[:TOP_N]
 
-    blowouts, closest = {}, {}
+    # Biggest wins and closest finishes, per pair of players so the dashboard
+    # can follow the head-to-head picks.
+    pairs = {}
     for game in CATEGORIES:
-        rows = []
+        by_pair = defaultdict(list)
         for date, day in days.items():
             if not in_category(game, date):
                 continue
             solved = {p: s for p, s in day[game].items() if p in pids and counts_as_solved(game, s)}
-            for a, b in combinations(solved, 2):
+            for a, b in combinations(sorted(solved), 2):
                 va, vb = value(game, solved[a]), value(game, solved[b])
                 if va == vb:
-                    rows.append({"date": date, "winner": None, "loser": None, "players": sorted([a, b]), "margin": 0, "v": va})
+                    row = {"date": date, "winner": None, "loser": None, "players": [a, b], "margin": 0, "v": va}
                 else:
                     w, l = (a, b) if va < vb else (b, a)
-                    rows.append({"date": date, "winner": w, "loser": l, "margin": abs(va - vb),
-                                 "wv": min(va, vb), "lv": max(va, vb)})
-        blowouts[game] = sorted([r for r in rows if r["margin"] > 0], key=lambda r: (-r["margin"], r["date"]))[:5]
-        closest[game] = sorted(rows, key=lambda r: (r["margin"], -int(r["date"].replace("-", ""))))[:5]
-    return {"fastest": fastest, "blowouts": blowouts, "closest": closest}
+                    row = {"date": date, "winner": w, "loser": l, "margin": abs(va - vb),
+                           "wv": min(va, vb), "lv": max(va, vb)}
+                by_pair[f"{a}|{b}"].append(row)
+        for key, rows in by_pair.items():
+            pairs.setdefault(key, {})[game] = {
+                "blowouts": sorted([r for r in rows if r["margin"] > 0], key=lambda r: (-r["margin"], r["date"]))[:5],
+                "closest": sorted(rows, key=lambda r: (r["margin"], -int(r["date"].replace("-", ""))))[:5],
+            }
+    return {"fastest": fastest, "pairs": pairs}
 
 
 def day_rows(days):
