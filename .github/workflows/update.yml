@@ -1,0 +1,105 @@
+name: Update stats
+
+on:
+  schedule:
+    # Every two hours. Re-checks the last few days each time, so late solves
+    # and tomorrow's early-released puzzles get picked up.
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily = recent days; backfill = walk back through history; range = specific dates"
+        type: choice
+        options: [daily, backfill, range]
+        default: daily
+      start:
+        description: "range only: first date (YYYY-MM-DD)"
+        required: false
+      end:
+        description: "range only: last date (YYYY-MM-DD)"
+        required: false
+      refresh:
+        description: "backfill/range: re-fetch days that are already saved (e.g. after adding a friend)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["site/**", "stats/**", "scraper/**", "tests/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Tests
+        run: python -m unittest discover -s tests
+
+      - name: Fetch puzzles
+        if: github.event_name != 'push'
+        env:
+          NYT_S: ${{ secrets.NYT_S }}
+          MODE: ${{ inputs.mode || 'daily' }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
+        run: |
+          case "$MODE" in
+            daily)    python scraper/fetch.py daily ;;
+            backfill) python scraper/fetch.py backfill $REFRESH ;;
+            range)
+              [[ "$START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && "$END" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] \
+                || { echo "::error::range needs start and end as YYYY-MM-DD"; exit 1; }
+              python scraper/fetch.py range "$START" "$END" $REFRESH ;;
+            *) echo "::error::unknown mode $MODE"; exit 1 ;;
+          esac
+
+      - name: Save new data
+        if: github.event_name != 'push'
+        run: |
+          git add data/raw
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "across-the-board bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update puzzles $(TZ=America/New_York date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::error::Could not push new data"
+          exit 1
+
+      - name: Build stats
+        run: |
+          mkdir -p data/raw
+          python stats/build_stats.py
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

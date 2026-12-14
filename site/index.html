@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Across the Board</title>
+<meta name="description" content="Mini, Midi and Wordle head-to-heads with friends">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='5' fill='%23191919'/%3E%3Crect x='4' y='4' width='10' height='10' fill='%23fff'/%3E%3Crect x='16' y='16' width='10' height='10' fill='%23fff'/%3E%3Crect x='16' y='4' width='10' height='10' fill='%23257de0'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --accent: #191919;
+  --gold: #c99400;
+  --p1: #257de0; --p2: #f47230; --p3: #00b894; --p4: #f2a600;
+  --p5: #ee7fac; --p6: #008a17; --p7: #6a4ce2; --p8: #ec4647;
+  --tie: #9c9c9c;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --surface-2: #232323;
+    --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --border: rgba(255,255,255,0.10); --accent: #efefef; --gold: #f2b600;
+    --p1: #338ced; --p2: #e76624; --p3: #00a888; --p4: #d28e05;
+    --p5: #e24d8b; --p6: #0aac23; --p7: #9887ef; --p8: #eb6263; --tie: #6b6b6b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --surface-2: #232323;
+  --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+  --border: rgba(255,255,255,0.10); --accent: #efefef; --gold: #f2b600;
+  --p1: #338ced; --p2: #e76624; --p3: #00a888; --p4: #d28e05;
+  --p5: #e24d8b; --p6: #0aac23; --p7: #9887ef; --p8: #eb6263; --tie: #6b6b6b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); -webkit-text-size-adjust: 100%; }
+main { max-width: 880px; margin: 0 auto; padding: 0 14px 48px; }
+header.top { max-width: 880px; margin: 0 auto; padding: 22px 14px 10px; display: flex; align-items: center; gap: 12px; }
+.logo { display: grid; grid-template-columns: repeat(3, 9px); gap: 2px; flex: none; }
+.logo span { width: 9px; height: 9px; background: var(--ink); border-radius: 1px; }
+.logo span.w { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.logo span.c { background: var(--p1); }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.theme-btn { display: grid; place-items: center; flex: none; margin-left: auto; background: var(--surface); border: 1px solid var(--border); color: var(--ink); border-radius: 999px; width: 36px; height: 36px; font-size: 16px; cursor: pointer; }
+.tabs { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 8px 0 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--page); border-color: var(--accent); font-weight: 600; }
+section.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+section.card > h2 { font-size: 16px; margin: 0 0 2px; }
+.card-sub { color: var(--ink-2); font-size: 13px; margin: 0 0 12px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 12px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.spacer { flex: 1; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+.badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; flex: none; }
+.badge.dark-ink { color: #0b0b0b; }
+.nav-btn { background: var(--surface-2); border: 0; color: var(--ink); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+.day-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.day-title { flex: 1; text-align: center; font-weight: 600; }
+.day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.game-box { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.game-box h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); }
+.result { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 15px; }
+.result .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+.result.dnf .val, .result.dnf .name { color: var(--ink-2); font-weight: 400; }
+.crown { width: 16px; text-align: center; }
+.star { color: var(--gold); font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; }
+.scroll-x { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+.player-cell { display: flex; align-items: center; gap: 8px; }
+.h2h-pick { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); }
+.versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; text-align: center; }
+.versus .big { font-size: 44px; font-weight: 700; line-height: 1; }
+.versus .who { font-size: 14px; margin-top: 4px; display: flex; gap: 6px; justify-content: center; align-items: center; }
+.versus .mid { color: var(--ink-2); font-size: 13px; }
+.h2h-lines { margin-top: 14px; display: grid; gap: 6px; font-size: 14px; }
+.h2h-lines .row > span:first-child { color: var(--ink-2); width: 130px; flex: none; }
+.recent { display: flex; gap: 5px; flex-wrap: wrap; }
+.recent span { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px 4px 8px; background: var(--surface); cursor: pointer; font-family: inherit; }
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip .key { width: 14px; height: 3px; border-radius: 2px; }
+.chip .key.sq { width: 10px; height: 10px; border-radius: 3px; }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tooltip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,0.12); border-radius: 8px; padding: 8px 10px; font-size: 12px; min-width: 120px; opacity: 0; transition: opacity .08s; z-index: 3; }
+.tooltip .tt-head { color: var(--ink-2); margin-bottom: 4px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 6px; }
+.tooltip .tt-row b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tooltip .tt-row .key { width: 12px; height: 2px; border-radius: 1px; }
+details.tbl { margin-top: 8px; }
+details.tbl summary { color: var(--ink-2); font-size: 13px; cursor: pointer; }
+details.tbl table { margin-top: 6px; font-size: 13px; }
+.records { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.records h3 { font-size: 13px; margin: 0 0 6px; color: var(--ink-2); font-weight: 500; }
+.rec { display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 4px 0; }
+.rec .rank { width: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 12px; }
+.rec .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+.rec .d { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+.empty { text-align: center; padding: 40px 10px; color: var(--ink-2); }
+.more { margin-top: 10px; background: var(--surface-2); border: 0; color: var(--ink); padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+footer { color: var(--ink-2); font-size: 12px; margin-top: 24px; line-height: 1.5; }
+footer summary { cursor: pointer; }
+.hidden { display: none !important; }
+:focus-visible { outline: 2px solid var(--p1); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true"><span></span><span class="w"></span><span class="c"></span><span class="w"></span><span></span><span class="w"></span><span class="c"></span><span class="w"></span><span></span></div>
+  <div>
+    <h1>Across the Board</h1>
+    <div class="sub" id="updated">Loading…</div>
+  </div>
+  <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<main id="app">
+  <section class="card" id="day"></section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Game"></nav>
+  <section class="card" id="standings"></section>
+  <section class="card" id="h2h"></section>
+  <section class="card" id="pbs"></section>
+  <section class="card" id="streaks"></section>
+  <section class="card" id="trend"></section>
+  <section class="card" id="elo"></section>
+  <section class="card" id="weekday"></section>
+  <section class="card" id="wdist"></section>
+  <section class="card" id="records"></section>
+  <section class="card" id="history"></section>
+  <footer>
+    <details>
+      <summary>How the numbers work</summary>
+      <p>Lower is better everywhere: seconds for crosswords, guesses for Wordle (a missed Wordle counts as 7 and shows as X). Ties share the win.</p>
+      <p><b>Mini + Midi</b> adds both times and only counts days someone solved both. <b>Sat Mini</b> is its own category because Saturday's grid is bigger, so Mini bests, averages and trends cover Sunday to Friday.</p>
+      <p><b>Head-to-head</b> keeps two records. <i>Strict</i>: solving beats not solving, and days neither of you played don't count. <i>Both played</i>: only days you both solved. Records start once both players appear in the data.</p>
+      <p>Streaks don't break until a day is actually missed, so today's puzzle won't reset anyone before they've played. Weeks start on Monday, Eastern time. Elo starts everyone at 1500 and updates daily from every pair who both played.</p>
+    </details>
+  </footer>
+</main>
+<script>
+"use strict";
+const SCOPES = [
+  { id: "mini", label: "Mini" },
+  { id: "satmini", label: "Sat Mini" },
+  { id: "midi", label: "Midi" },
+  { id: "combined", label: "Mini + Midi" },
+  { id: "wordle", label: "Wordle" },
+];
+const DAY_GAMES = [["mini", "Mini"], ["midi", "Midi"], ["combined", "Mini + Midi"], ["wordle", "Wordle"]];
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DARK_INK_SLOTS = new Set([4]); // yellow takes near-black text
+let S = null;
+let scope = "mini";
+let dayIndex = 0;
+let historyShown = 21;
+let trendRange = "90";
+let hidden = new Set();
+let pairA = null, pairB = null;
+
+// ---------- helpers
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k === "style") n.setAttribute("style", v);
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return n;
+}
+const svgNS = "http://www.w3.org/2000/svg";
+function sv(tag, attrs) { const n = document.createElementNS(svgNS, tag); for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v); return n; }
+const gameOf = s => s === "satmini" ? "mini" : s;
+const isWordle = s => s === "wordle";
+function fmt(s, v) {
+  if (v == null) return "—";
+  if (isWordle(s)) return v >= 7 ? "X" : String(Math.round(v * 10) / 10);
+  const neg = v < 0; v = Math.abs(v);
+  const r = Math.round(v * 10) / 10;
+  const m = Math.floor(r / 60), sec = r - m * 60;
+  const secStr = Number.isInteger(sec) ? String(sec).padStart(2, "0") : sec.toFixed(1).padStart(4, "0");
+  return (neg ? "-" : "") + m + ":" + secStr;
+}
+function scoreVal(game, sc) { if (!sc) return null; if (game === "wordle") return sc.win ? sc.g : 7; return sc.t; }
+function fmtDate(d, opts) { const [y, m, dd] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString(undefined, Object.assign({ timeZone: "UTC", month: "short", day: "numeric" }, opts || {})); }
+function weekday(d) { const [y, m, dd] = d.split("-").map(Number); return (new Date(Date.UTC(y, m - 1, dd)).getUTCDay() + 6) % 7; }
+const player = id => S.players.find(p => p.id === id);
+const slot = id => (S.players.findIndex(p => p.id === id) % 8) + 1;
+const color = id => `var(--p${slot(id)})`;
+function badge(id) {
+  const p = player(id); const sl = slot(id);
+  const initials = (p ? p.name : "?").replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2) || "?";
+  return el("span", { class: "badge" + (DARK_INK_SLOTS.has(sl) ? " dark-ink" : ""), style: `background:${color(id)}`, "aria-hidden": "true", text: initials });
+}
+function nameCell(id) { return el("span", { class: "player-cell" }, badge(id), el("span", { text: player(id).name })); }
+function scopeLabel() { return SCOPES.find(x => x.id === scope).label; }
+function head(section, title, sub) { section.replaceChildren(el("h2", { text: title }), sub ? el("p", { class: "card-sub", text: sub }) : null); return section; }
+function seg(options, current, onPick) {
+  return el("div", { class: "seg", role: "group" }, options.map(([v, label]) =>
+    el("button", { type: "button", "aria-pressed": String(v === current), onclick: () => onPick(v), text: label })));
+}
+function niceTicks(lo, hi, n) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const span = hi - lo, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => span / x <= n) || mag * 10;
+  const t = []; for (let v = Math.floor(lo / step) * step; v <= Math.ceil(hi / step - 1e-9) * step + 1e-9; v += step) t.push(Math.round(v * 1000) / 1000);
+  return t.length > 1 ? t : [t[0], t[0] + step];
+}
+function timeTicks(lo, hi, n) { // seconds axis: steps that read well as m:ss
+  const steps = [5, 10, 15, 20, 30, 60, 90, 120, 180, 300, 600, 900, 1800];
+  const step = steps.find(x => (hi - lo) / x <= n) || 3600;
+  const t = []; for (let v = Math.floor(lo / step) * step; v <= Math.ceil(hi / step) * step + 1e-9; v += step) t.push(v);
+  return t.length > 1 ? t : [t[0], t[0] + step];
+}
+function fmtMargin(s, v) {
+  if (isWordle(s)) return (Math.round(v * 10) / 10) + (Math.abs(v) === 1 ? " guess" : " guesses");
+  return Math.abs(v) < 60 ? (Math.round(v * 10) / 10) + "s" : fmt(s, v);
+}
+function fmtShort(d) {
+  return d.slice(0, 4) === S.latestDate.slice(0, 4) ? fmtDate(d) : fmtDate(d, { year: "numeric" });
+}
+function dateNum(d) { const [y, m, dd] = d.split("-").map(Number); return Date.UTC(y, m - 1, dd) / 86400000; }
+function numDate(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
+
+// ---------- tooltip
+function attachTooltip(wrap) {
+  const tt = el("div", { class: "tooltip", role: "status" });
+  wrap.append(tt);
+  return {
+    show(x, y, headText, rows) {
+      tt.replaceChildren(el("div", { class: "tt-head", text: headText }),
+        rows.map(r => el("div", { class: "tt-row" }, el("span", { class: "key", style: `background:${r.color}` }), el("b", { text: r.value }), el("span", { class: "muted", text: r.label }))));
+      tt.style.opacity = 1;
+      const w = wrap.clientWidth, tw = tt.offsetWidth;
+      tt.style.left = Math.max(0, Math.min(w - tw, x + 12)) + "px";
+      tt.style.top = Math.max(0, y - tt.offsetHeight - 8) + "px";
+    },
+    hide() { tt.style.opacity = 0; },
+  };
+}
+
+// ---------- line chart: series [{id, label, color, points:[[date, v]]}]
+function lineChart(series, { fmtY, height = 220, yLabel, timeAxis }) {
+  const wrap = el("div", { class: "chart" });
+  const draw = () => {
+    wrap.querySelectorAll("svg").forEach(n => n.remove());
+    const W = Math.max(280, wrap.clientWidth || 600), H = height;
+    const m = { l: 44, r: 12, t: 10, b: 26 };
+    const pts = series.flatMap(s => s.points);
+    if (!pts.length) { wrap.replaceChildren(el("div", { class: "empty", text: "Not enough data yet." })); return; }
+    const xs = pts.map(p => dateNum(p[0])), ys = pts.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1);
+    const yt = (timeAxis ? timeTicks : niceTicks)(Math.min(...ys), Math.max(...ys), 4);
+    const y0 = yt[0], y1 = yt[yt.length - 1];
+    const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => m.t + (1 - (v - y0) / (y1 - y0 || 1)) * (H - m.t - m.b);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": yLabel || "chart" });
+    for (const t of yt) {
+      svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: "var(--grid)", "stroke-width": 1 }));
+      const tx = sv("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = fmtY(t); svg.append(tx);
+    }
+    svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1 }));
+    // month ticks
+    const spanDays = x1 - x0; const monthsStep = spanDays > 500 ? 3 : spanDays > 200 ? 2 : 1;
+    const d0 = new Date(x0 * 86400000); let cur = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1));
+    let k = 0;
+    while (cur.getTime() / 86400000 <= x1) {
+      if (k % monthsStep === 0) {
+        const xv = X(cur.getTime() / 86400000);
+        const tx = sv("text", { x: xv, y: H - 8, "text-anchor": "middle" });
+        tx.textContent = cur.toLocaleDateString(undefined, { month: "short", timeZone: "UTC" }) + (cur.getUTCMonth() === 0 ? " " + String(cur.getUTCFullYear()).slice(2) : "");
+        svg.append(tx);
+      }
+      cur = new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth() + 1, 1)); k++;
+    }
+    for (const s of series) {
+      if (!s.points.length) continue;
+      const d = s.points.map((p, i) => (i ? "L" : "M") + X(dateNum(p[0])).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
+      svg.append(sv("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      const last = s.points[s.points.length - 1];
+      svg.append(sv("circle", { cx: X(dateNum(last[0])), cy: Y(last[1]), r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2 }));
+    }
+    const cross = sv("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, opacity: 0 });
+    svg.append(cross);
+    const dotsG = sv("g", {}); svg.append(dotsG);
+    const hit = sv("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent", tabindex: 0 });
+    svg.append(hit);
+    wrap.prepend(svg);
+    const tip = attachTooltip(wrap);
+    const valueAt = (s, dn) => { let best = null; for (const p of s.points) { if (dateNum(p[0]) <= dn) best = p; else break; } return best; };
+    const at = clientX => {
+      const r = svg.getBoundingClientRect();
+      const px = (clientX - r.left) * (W / r.width);
+      const dn = Math.round(x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0));
+      return Math.max(x0, Math.min(x1, dn));
+    };
+    const showAt = dn => {
+      const xv = X(dn); cross.setAttribute("x1", xv); cross.setAttribute("x2", xv); cross.setAttribute("opacity", 1);
+      dotsG.replaceChildren();
+      const rows = [];
+      for (const s of series) {
+        const p = valueAt(s, dn); if (!p) continue;
+        dotsG.append(sv("circle", { cx: X(dateNum(p[0])), cy: Y(p[1]), r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2 }));
+        rows.push({ color: s.color, value: fmtY(p[1]), label: s.label, v: p[1] });
+      }
+      rows.sort((a, b) => a.v - b.v);
+      const r = svg.getBoundingClientRect(), scale = r.width / W;
+      tip.show(xv * scale, m.t * scale + 40, fmtDate(numDate(dn), { year: "numeric" }), rows);
+    };
+    const hideTip = () => { cross.setAttribute("opacity", 0); dotsG.replaceChildren(); tip.hide(); };
+    hit.addEventListener("pointermove", e => showAt(at(e.clientX)));
+    hit.addEventListener("pointerleave", hideTip);
+    hit.addEventListener("focus", () => showAt(x1));
+    hit.addEventListener("blur", hideTip);
+    hit.addEventListener("keydown", e => {
+      const curX = Number(cross.getAttribute("x1")) || X(x1);
+      const curDn = Math.round(x0 + (curX - m.l) / (W - m.l - m.r) * (x1 - x0));
+      if (e.key === "ArrowLeft") { showAt(Math.max(x0, curDn - 1)); e.preventDefault(); }
+      if (e.key === "ArrowRight") { showAt(Math.min(x1, curDn + 1)); e.preventDefault(); }
+    });
+  };
+  requestAnimationFrame(draw);
+  new ResizeObserver(() => draw()).observe(wrap);
+  return wrap;
+}
+
+// ---------- grouped bar chart: groups [{label, bars:[{id,label,color,v}]}]
+function barChart(groups, { fmtY, height = 200, yLabel, timeAxis }) {
+  const wrap = el("div", { class: "chart" });
+  const draw = () => {
+    wrap.querySelectorAll("svg").forEach(n => n.remove());
+    const W = Math.max(280, wrap.clientWidth || 600), H = height;
+    const m = { l: 40, r: 8, t: 10, b: 24 };
+    const vals = groups.flatMap(g => g.bars.map(b => b.v)).filter(v => v != null);
+    if (!vals.length) { wrap.replaceChildren(el("div", { class: "empty", text: "Not enough data yet." })); return; }
+    const yt = (timeAxis ? timeTicks : niceTicks)(0, Math.max(...vals), 4), y1 = yt[yt.length - 1];
+    const Y = v => m.t + (1 - v / y1) * (H - m.t - m.b);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": yLabel || "chart" });
+    for (const t of yt) {
+      svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+      const tx = sv("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = fmtY(t); svg.append(tx);
+    }
+    const band = (W - m.l - m.r) / groups.length;
+    const tip = attachTooltip(wrap);
+    groups.forEach((g, gi) => {
+      const n = g.bars.length; const bw = Math.min(24, (band * 0.8 - (n - 1) * 2) / n);
+      const total = n * bw + (n - 1) * 2; const gx = m.l + gi * band + (band - total) / 2;
+      const tx = sv("text", { x: m.l + gi * band + band / 2, y: H - 6, "text-anchor": "middle" }); tx.textContent = g.label; svg.append(tx);
+      g.bars.forEach((b, bi) => {
+        if (b.v == null || b.v === 0) return;
+        const x = gx + bi * (bw + 2), y = Y(b.v), h = Y(0) - y, r = Math.min(4, bw / 2, h);
+        const d = `M${x},${Y(0)}V${y + r}Q${x},${y} ${x + r},${y}H${x + bw - r}Q${x + bw},${y} ${x + bw},${y + r}V${Y(0)}Z`;
+        const path = sv("path", { d, fill: b.color });
+        const hitR = sv("rect", { x: x - 1, y: m.t, width: bw + 2, height: H - m.t - m.b, fill: "transparent", tabindex: 0 });
+        const show = () => {
+          path.setAttribute("opacity", 0.75);
+          const rr = svg.getBoundingClientRect(), sc = rr.width / W;
+          tip.show((x + bw / 2) * sc, y * sc, g.label, g.bars.filter(z => z.v != null).map(z => ({ color: z.color, value: fmtY(z.v), label: z.label })));
+        };
+        const hide = () => { path.setAttribute("opacity", 1); tip.hide(); };
+        hitR.addEventListener("pointerenter", show); hitR.addEventListener("pointerleave", hide);
+        hitR.addEventListener("focus", show); hitR.addEventListener("blur", hide);
+        svg.append(path, hitR);
+      });
+    });
+    wrap.prepend(svg);
+  };
+  requestAnimationFrame(draw);
+  new ResizeObserver(() => draw()).observe(wrap);
+  return wrap;
+}
+
+function legend(ids, { toggle } = {}) {
+  return el("div", { class: "chips" }, ids.map(id => el("button", {
+    type: "button", class: "chip", "aria-pressed": String(!hidden.has(id)),
+    onclick: toggle ? () => { hidden.has(id) ? hidden.delete(id) : hidden.add(id); toggle(); } : null,
+  }, el("span", { class: "key" + (toggle ? "" : " sq"), style: `background:${color(id)}` }), el("span", { text: player(id).name }))));
+}
+function tableView(headers, rows) {
+  return el("details", { class: "tbl" }, el("summary", { text: "Show as table" }),
+    el("div", { class: "scroll-x" }, el("table", null,
+      el("thead", null, el("tr", null, headers.map((h, i) => el("th", { class: i ? "num" : null, text: h })))),
+      el("tbody", null, rows.map(r => el("tr", null, r.map((c, i) => el("td", { class: i ? "num" : null, text: c }))))))));
+}
+
+// ---------- sections
+function renderTabs() {
+  const nav = document.getElementById("tabs");
+  nav.replaceChildren(...SCOPES.map(s => el("button", {
+    class: "tab", role: "tab", type: "button", "aria-selected": String(s.id === scope), text: s.label,
+    onclick: () => { scope = s.id; historyShown = 21; renderScoped(); },
+  })));
+}
+
+function renderDay() {
+  const sec = document.getElementById("day");
+  const day = S.days[dayIndex];
+  const prev = el("button", { class: "nav-btn", type: "button", "aria-label": "Previous day", disabled: dayIndex >= S.days.length - 1, onclick: () => { dayIndex++; renderDay(); }, text: "‹" });
+  const next = el("button", { class: "nav-btn", type: "button", "aria-label": "Next day", disabled: dayIndex === 0, onclick: () => { dayIndex--; renderDay(); }, text: "›" });
+  const title = el("div", { class: "day-title" }, el("div", { text: fmtDate(day.date, { weekday: "long", month: "long", day: "numeric" }) }),
+    el("div", { class: "muted small", text: dayIndex === 0 ? "Latest puzzles" : fmtDate(day.date, { year: "numeric" }) }));
+  const boxes = DAY_GAMES.map(([g, label]) => {
+    const scores = day[g] || {};
+    const ids = S.players.map(p => p.id).filter(id => scores[id] || (day.date >= player(id).firstDate && day.date <= player(id).lastDate));
+    if (!Object.keys(scores).length) return null;
+    ids.sort((a, b) => (scoreVal(g, scores[a]) ?? 1e9) - (scoreVal(g, scores[b]) ?? 1e9));
+    const winners = new Set(day.winners[g] || []);
+    return el("div", { class: "game-box" }, el("h3", { text: label + (g === "mini" && weekday(day.date) === 5 ? " · Saturday" : "") }),
+      ids.map(id => {
+        const sc = scores[id]; const v = scoreVal(g, sc);
+        const valText = sc ? (g === "wordle" ? (sc.win ? sc.g + "/6" : "X/6") : fmt(g, v)) : "—";
+        return el("div", { class: "result" + (sc ? "" : " dnf") },
+          el("span", { class: "crown", "aria-label": winners.has(id) ? "winner" : null, text: winners.has(id) ? "👑" : "" }),
+          badge(id), el("span", { class: "name", text: player(id).name }),
+          sc && sc.gold ? el("span", { class: "star", title: "Gold star: no checks or reveals", "aria-label": "gold star", text: "★" }) : null,
+          el("span", { class: "val", text: valText }));
+      }));
+  });
+  sec.replaceChildren(el("div", { class: "day-head" }, prev, title, next), el("div", { class: "day-grid" }, boxes));
+}
+
+function renderStandings() {
+  const sec = head(document.getElementById("standings"), "Standings", `${scopeLabel()} · wins count days with the best time, ties included`);
+  const lb = S.leaderboard[scope] || {}, av = S.averages[scope] || {}, pb = S.pbs[scope] || {}, elo = (S.elo[scope] || {}).current || {};
+  const w = isWordle(scope);
+  const ids = S.players.map(p => p.id).filter(id => (lb[id] && lb[id].played) || (av[id] && av[id].count));
+  ids.sort((a, b) => (lb[b]?.wins.all ?? 0) - (lb[a]?.wins.all ?? 0));
+  const headers = ["Player", "Week", "Month", "All-time wins", "Win %", w ? "Avg guesses" : "Avg", "Last 30 days", w ? "Best" : "Best", w ? "Solved" : "★ clean", "Elo"];
+  const rows = ids.map(id => [
+    nameCell(id), lb[id]?.wins.week ?? 0, lb[id]?.wins.month ?? 0, lb[id]?.wins.all ?? 0,
+    lb[id]?.winPct != null ? Math.round(lb[id].winPct * 100) + "%" : "—",
+    fmt(scope, av[id]?.mean), fmt(scope, av[id]?.last30), fmt(scope, pb[id]?.all?.v),
+    w ? (av[id]?.winRate != null ? Math.round(av[id].winRate * 100) + "%" : "—") : (av[id]?.goldRate != null ? Math.round(av[id].goldRate * 100) + "%" : "—"),
+    elo[id] ?? "—",
+  ]);
+  sec.append(el("div", { class: "scroll-x" }, el("table", null,
+    el("thead", null, el("tr", null, headers.map((h, i) => el("th", { class: i ? "num" : null, text: h })))),
+    el("tbody", null, rows.map(r => el("tr", null, r.map((c, i) => el("td", { class: i ? "num" : null }, c))))))));
+  if (!ids.length) sec.append(el("div", { class: "empty", text: "No results yet." }));
+}
+
+function renderH2H() {
+  const sec = head(document.getElementById("h2h"), "Head to head", scopeLabel());
+  const ids = S.players.map(p => p.id);
+  if (ids.length < 2) { sec.append(el("div", { class: "empty", text: "Add a friend to see head-to-heads." })); return; }
+  if (!ids.includes(pairA)) pairA = ids[0];
+  if (!ids.includes(pairB) || pairB === pairA) pairB = ids.find(i => i !== pairA);
+  const pick = (val, onChange) => el("select", { onchange: e => { onChange(e.target.value); renderH2H(); }, "aria-label": "Player" },
+    ids.map(id => el("option", { value: id, selected: id === val, text: player(id).name })));
+  sec.append(el("div", { class: "h2h-pick" },
+    pick(pairA, v => { pairA = v; if (pairB === v) pairB = ids.find(i => i !== v); }), el("span", { class: "muted", text: "vs" }),
+    pick(pairB, v => { pairB = v; if (pairA === v) pairA = ids.find(i => i !== v); })));
+  const [lo, hi] = [pairA, pairB].sort();
+  const rec = (S.h2h[`${lo}|${hi}`] || {})[scope];
+  const flip = pairA !== lo;
+  const fl = r => flip ? { w: r.l, l: r.w, t: r.t } : r;
+  if (!rec || (rec.strict.w + rec.strict.l + rec.strict.t === 0)) { sec.append(el("div", { class: "empty", text: "No shared days yet." })); return; }
+  const strict = fl(rec.strict), both = fl(rec.both);
+  sec.append(el("div", { class: "versus" },
+    el("div", null, el("div", { class: "big", text: both.w }), el("div", { class: "who" }, badge(pairA), el("span", { text: player(pairA).name }))),
+    el("div", { class: "mid" }, el("div", { text: "both played" }), el("div", { text: both.t ? `${both.t} tie${both.t > 1 ? "s" : ""}` : "no ties" })),
+    el("div", null, el("div", { class: "big", text: both.l }), el("div", { class: "who" }, badge(pairB), el("span", { text: player(pairB).name })))));
+  const margin = rec.avgMargin == null ? null : (flip ? -rec.avgMargin : rec.avgMargin);
+  const marginText = margin == null ? "—" : margin === 0 ? "Dead even" :
+    `${player(margin > 0 ? pairA : pairB).name} by ${fmtMargin(scope, Math.abs(margin))}`;
+  const streak = rec.streak ? `${player(rec.streak.who).name}, ${rec.streak.n} in a row` : "—";
+  const recent = el("div", { class: "recent" }, rec.recent.map(([d, o, bothPlayed]) => {
+    const oo = flip ? (o === "W" ? "L" : o === "L" ? "W" : o) : o;
+    const who = oo === "W" ? pairA : oo === "L" ? pairB : null;
+    const label = `${fmtDate(d)}: ${who ? player(who).name + (bothPlayed ? " won" : " played, the other didn't") : "tie"}`;
+    const sl = who ? slot(who) : 0;
+    return el("span", { title: label, "aria-label": label, style: `background:${who ? color(who) : "var(--tie)"};${sl && DARK_INK_SLOTS.has(sl) ? "color:#0b0b0b" : ""}${bothPlayed ? "" : ";opacity:.55"}`, text: who ? player(who).name[0] : "=" });
+  }));
+  sec.append(el("div", { class: "h2h-lines" },
+    el("div", { class: "row" }, el("span", { text: "Strict record" }), el("span", { text: `${strict.w}–${strict.l}${strict.t ? "–" + strict.t : ""}` })),
+    el("div", { class: "row" }, el("span", { text: "Average margin" }), el("span", { text: marginText })),
+    el("div", { class: "row" }, el("span", { text: "Current streak" }), el("span", { text: streak })),
+    el("div", { class: "row" }, el("span", { text: "Last 10" }), recent)));
+}
+
+function renderPBs() {
+  const sec = head(document.getElementById("pbs"), "Personal bests", `${scopeLabel()} · week starts Monday`);
+  const pb = S.pbs[scope] || {};
+  const ids = S.players.map(p => p.id).filter(id => pb[id] && pb[id].all);
+  if (!ids.length) { sec.append(el("div", { class: "empty", text: "No results yet." })); return; }
+  const cell = e => e ? el("span", null, el("b", { text: fmt(scope, e.v) }), el("span", { class: "muted small", text: " " + fmtDate(e.date) })) : el("span", { class: "muted", text: "—" });
+  sec.append(el("div", { class: "scroll-x" }, el("table", null,
+    el("thead", null, el("tr", null, ["Player", "This week", "This month", "All-time"].map((h, i) => el("th", { class: i ? "num" : null, text: h })))),
+    el("tbody", null, ids.map(id => el("tr", null, el("td", null, nameCell(id)),
+      ["week", "month", "all"].map(k => el("td", { class: "num" }, cell(pb[id][k])))))))));
+  const recentPB = ids.flatMap(id => pb[id].history.slice(-1).map(([d, v]) => ({ id, d, v }))).sort((a, b) => b.d.localeCompare(a.d))[0];
+  if (recentPB) sec.append(el("p", { class: "muted small", text: `Newest all-time best: ${player(recentPB.id).name}, ${fmt(scope, recentPB.v)} on ${fmtDate(recentPB.d, { year: "numeric" })}.` }));
+}
+
+function renderStreaks() {
+  const sec = head(document.getElementById("streaks"), "Streaks", `${scopeLabel()} · current / longest`);
+  const st = S.streaks[scope] || {};
+  const ids = S.players.map(p => p.id).filter(id => st[id]);
+  if (!ids.length) { sec.append(el("div", { class: "empty", text: "No results yet." })); return; }
+  const w = isWordle(scope);
+  const cols = w ? [["solve", "Solved"], ["win", "Daily wins"]] : [["solve", "Solved"], ["gold", "★ Clean"], ["win", "Daily wins"]];
+  const show = x => el("span", null, el("b", { text: x.cur }), el("span", { class: "muted", text: " / " + x.best }));
+  sec.append(el("div", { class: "scroll-x" }, el("table", null,
+    el("thead", null, el("tr", null, el("th", { text: "Player" }), cols.map(([, l]) => el("th", { class: "num", text: l })))),
+    el("tbody", null, ids.map(id => el("tr", null, el("td", null, nameCell(id)), cols.map(([k]) => el("td", { class: "num" }, show(st[id][k])))))))));
+  if (scope === "satmini") sec.append(el("p", { class: "muted small", text: "Saturday streaks count Saturdays in a row." }));
+}
+
+function sinceDate(range) {
+  if (range === "all") return "0000";
+  const d = new Date(Date.UTC(...S.latestDate.split("-").map((v, i) => i === 1 ? v - 1 : +v)));
+  d.setUTCDate(d.getUTCDate() - Number(range));
+  return d.toISOString().slice(0, 10);
+}
+
+function renderTrend() {
+  const sec = head(document.getElementById("trend"), "Trend", `${scopeLabel()} · average of each player's last 7 solves${isWordle(scope) ? " (guesses)" : ""}, lower is better`);
+  const since = sinceDate(trendRange);
+  const roll = S.rolling[scope] || {};
+  const ids = S.players.map(p => p.id).filter(id => roll[id] && roll[id].length);
+  const series = ids.filter(id => !hidden.has(id)).map(id => ({ id, label: player(id).name, color: color(id), points: roll[id].filter(p => p[0] >= since) }));
+  sec.append(el("div", { class: "row", style: "margin-bottom:10px;flex-wrap:wrap" },
+    seg([["30", "30d"], ["90", "90d"], ["365", "1y"], ["all", "All"]], trendRange, v => { trendRange = v; renderTrend(); renderElo(); })));
+  if (ids.length > 1) sec.append(legend(ids, { toggle: () => { renderTrend(); renderElo(); } }));
+  sec.append(lineChart(series, { fmtY: v => fmt(scope, v), yLabel: "Rolling average", timeAxis: !isWordle(scope) }));
+  const dates = [...new Set(series.flatMap(s => s.points.map(p => p[0])))].sort().reverse().slice(0, 60);
+  sec.append(tableView(["Date", ...series.map(s => s.label)], dates.map(d => [fmtDate(d, { year: "numeric" }), ...series.map(s => { const p = s.points.find(q => q[0] === d); return p ? fmt(scope, p[1]) : ""; })])));
+}
+
+function renderElo() {
+  const sec = head(document.getElementById("elo"), "Elo rating", `${scopeLabel()} · everyone starts at 1500; beating someone rated higher earns more`);
+  const hist = (S.elo[scope] || {}).history || {};
+  const since = sinceDate(trendRange);
+  const ids = S.players.map(p => p.id).filter(id => hist[id]);
+  if (ids.length < 2) { sec.append(el("div", { class: "empty", text: "Needs at least two players with shared days." })); return; }
+  const series = ids.filter(id => !hidden.has(id)).map(id => ({ id, label: player(id).name, color: color(id), points: hist[id].filter(p => p[0] >= since) }));
+  sec.append(legend(ids, { toggle: () => { renderTrend(); renderElo(); } }));
+  sec.append(lineChart(series, { fmtY: v => String(Math.round(v)), yLabel: "Elo rating" }));
+  sec.append(tableView(["Player", "Rating now"], ids.map(id => [player(id).name, String((S.elo[scope].current || {})[id] ?? "—")])));
+}
+
+function renderWeekday() {
+  const sec = document.getElementById("weekday");
+  sec.classList.toggle("hidden", scope === "satmini");
+  if (scope === "satmini") return;
+  head(sec, "By day of the week", `${scopeLabel()} · average${isWordle(scope) ? " guesses" : " time"} per weekday${scope === "mini" ? ", Saturday included" : ""}`);
+  const wd = S.weekday[scope] || {};
+  const ids = S.players.map(p => p.id).filter(id => wd[id] && wd[id].some(v => v != null));
+  if (!ids.length) { sec.append(el("div", { class: "empty", text: "No results yet." })); return; }
+  if (ids.length > 1) sec.append(legend(ids));
+  const groups = WEEKDAYS.map((label, i) => ({ label, bars: ids.map(id => ({ id, label: player(id).name, color: color(id), v: wd[id][i] })) }));
+  sec.append(barChart(groups, { fmtY: v => fmt(scope, v), yLabel: "Average by weekday", timeAxis: !isWordle(scope) }));
+  sec.append(tableView(["Player", ...WEEKDAYS], ids.map(id => [player(id).name, ...wd[id].map(v => fmt(scope, v))])));
+}
+
+function renderWordleDist() {
+  const sec = document.getElementById("wdist");
+  sec.classList.toggle("hidden", scope !== "wordle");
+  if (scope !== "wordle") return;
+  head(sec, "Guess distribution", "Wordle · how many games each player solved in each number of guesses");
+  const dist = S.wordleDist || {};
+  const ids = S.players.map(p => p.id).filter(id => dist[id] && Object.values(dist[id]).some(Boolean));
+  if (!ids.length) { sec.append(el("div", { class: "empty", text: "No results yet." })); return; }
+  if (ids.length > 1) sec.append(legend(ids));
+  const keys = ["1", "2", "3", "4", "5", "6", "X"];
+  const groups = keys.map(k => ({ label: k, bars: ids.map(id => ({ id, label: player(id).name, color: color(id), v: dist[id][k] })) }));
+  sec.append(barChart(groups, { fmtY: v => String(Math.round(v)), height: 180, yLabel: "Guess distribution" }));
+  sec.append(tableView(["Player", ...keys], ids.map(id => [player(id).name, ...keys.map(k => String(dist[id][k]))])));
+}
+
+function renderRecords() {
+  const sec = head(document.getElementById("records"), "Records", scopeLabel());
+  const r = S.records;
+  const fast = (r.fastest[scope] || []);
+  const blow = (r.blowouts[scope] || []);
+  const close = (r.closest[scope] || []);
+  const list = (title, items, row) => el("div", null, el("h3", { text: title }), items.length ? items.map(row) : el("div", { class: "muted small", text: "Nothing yet." }));
+  sec.append(el("div", { class: "records" },
+    list(isWordle(scope) ? "Fewest guesses" : "Fastest solves", fast, (x, i) => el("div", { class: "rec" },
+      el("span", { class: "rank", text: i + 1 }), badge(x.pid), el("span", { text: player(x.pid).name }), el("span", { class: "v", text: fmt(scope, x.v) }), el("span", { class: "d", text: fmtShort(x.date) }))),
+    list("Biggest wins", blow, x => el("div", { class: "rec" },
+      badge(x.winner), el("span", { text: `${player(x.winner).name} over ${player(x.loser).name}` }), el("span", { class: "v", text: "+" + fmtMargin(scope, x.margin) }), el("span", { class: "d", text: fmtShort(x.date) }))),
+    list("Photo finishes", close, x => el("div", { class: "rec" },
+      x.winner ? badge(x.winner) : el("span", { class: "badge", style: "background:var(--tie)", text: "=" }),
+      el("span", { text: x.winner ? `${player(x.winner).name} by ${fmtMargin(scope, x.margin)}` : `${x.players.map(p => player(p).name).join(" & ")} tied` }),
+      el("span", { class: "d", text: fmtShort(x.date) })))));
+}
+
+function renderHistory() {
+  const sec = head(document.getElementById("history"), "Day by day", `${scopeLabel()} · 👑 marks the day's winner`);
+  const g = gameOf(scope);
+  const rows = S.days.filter(d => (scope !== "satmini" || weekday(d.date) === 5) && Object.keys(d[g] || {}).length);
+  const ids = S.players.map(p => p.id);
+  const shown = rows.slice(0, historyShown);
+  sec.append(el("div", { class: "scroll-x" }, el("table", null,
+    el("thead", null, el("tr", null, el("th", { text: "Date" }), ids.map(id => el("th", { class: "num" }, el("span", { class: "player-cell", style: "justify-content:flex-end" }, el("span", { class: "dot", style: `background:${color(id)}` }), el("span", { text: player(id).name })))))),
+    el("tbody", null, shown.map(d => {
+      const win = new Set(d.winners[g] || []);
+      return el("tr", null, el("td", { text: fmtDate(d.date, { weekday: "short" }) }), ids.map(id => {
+        const sc = d[g][id]; const v = scoreVal(g, sc);
+        return el("td", { class: "num" }, sc ? el("span", null, win.has(id) ? "👑 " : "", el("span", { style: win.has(id) ? "font-weight:700" : null, text: g === "wordle" ? (sc.win ? sc.g : "X") : fmt(g, v) }), sc.gold ? el("span", { class: "star", text: " ★" }) : null) : el("span", { class: "muted", text: "—" }));
+      }));
+    })))));
+  if (rows.length > historyShown) sec.append(el("button", { class: "more", type: "button", onclick: () => { historyShown += 42; renderHistory(); }, text: `Show more (${rows.length - historyShown} older)` }));
+}
+
+function renderScoped() {
+  renderTabs(); renderStandings(); renderH2H(); renderPBs(); renderStreaks();
+  renderTrend(); renderElo(); renderWeekday(); renderWordleDist(); renderRecords(); renderHistory();
+}
+
+function render() {
+  const up = new Date(S.generatedAt);
+  document.getElementById("updated").textContent = `Updated ${up.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} · ${S.days.length} days of puzzles`;
+  renderDay(); renderScoped();
+}
+
+// ---------- theme
+(function () {
+  const btn = document.getElementById("theme");
+  let saved = null; try { saved = localStorage.getItem("atb-theme"); } catch (e) {}
+  if (saved) document.documentElement.dataset.theme = saved;
+  btn.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("atb-theme", next); } catch (e) {}
+  });
+})();
+
+fetch("stats.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  S = data;
+  if (S.empty || !S.days.length) {
+    document.getElementById("updated").textContent = "No data yet";
+    document.getElementById("app").replaceChildren(el("section", { class: "card" }, el("div", { class: "empty", text: "No puzzles saved yet. Run the backfill from the Actions tab and check back in a few minutes." })));
+    return;
+  }
+  pairA = S.meId; render();
+}).catch(err => {
+  document.getElementById("updated").textContent = "Couldn't load stats";
+  document.getElementById("app").replaceChildren(el("section", { class: "card" }, el("div", { class: "empty", text: "Couldn't load stats.json (" + err.message + ")." })));
+});
+</script>
+</body>
+</html>
