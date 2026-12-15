@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-15T17:22:25+00:00",
+ "fetchedAt": "2026-12-15T22:44:09+00:00",
  "printDate": "2026-12-15",
  "response": {
   "data": {
@@ -9,11 +9,25 @@
       {
        "node": {
         "gameScores": {
-         "connections": null,
-         "crosswordMidi": null,
-         "crosswordMini": null,
-         "spellingBee": null,
-         "wordle": null
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 102
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 43
+         },
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 173
+         },
+         "wordle": {
+          "numGuesses": 6,
+          "win": true
+         }
         },
         "profile": {
          "gamesUsername": "Erica"
@@ -56,8 +70,14 @@
     },
     "gameScores": {
      "connections": null,
-     "crosswordMidi": null,
-     "crosswordMini": null,
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 94
+     },
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 33
+     },
      "spellingBee": null,
      "wordle": {
       "numGuesses": 5,
