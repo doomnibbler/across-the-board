@@ -45,7 +45,8 @@ jobs:
       deploy: ${{ steps.save.outputs.deploy }}
     env:
       # Frequent scheduled runs only redeploy when results changed.
-      QUICK: ${{ github.event_name == 'schedule' && github.event.schedule != '11 4,16 * * *' }}
+      # A manual or external run with mode "quick" behaves the same way.
+      QUICK: ${{ (github.event_name == 'schedule' && github.event.schedule != '11 4,16 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'quick') }}
     steps:
       - uses: actions/checkout@v7
 
