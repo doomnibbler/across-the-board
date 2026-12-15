@@ -4,7 +4,8 @@
 Uses only the Python standard library. Needs the NYT-S cookie value in the
 NYT_S environment variable.
 
-  python scraper/fetch.py daily                 # recent days (ET), the normal scheduled run
+  python scraper/fetch.py quick                 # today and tomorrow (ET), the frequent scheduled run
+  python scraper/fetch.py daily                 # the last few days too, a couple of times a day
   python scraper/fetch.py backfill              # walk backward until history runs out
   python scraper/fetch.py range 2026-01-01 2026-01-31 [--refresh]
 
@@ -167,6 +168,11 @@ def cmd_daily(nyt_s: str) -> dict:
     return run_dates(dates, nyt_s, skip_existing=False, keep_empty=False)
 
 
+def cmd_quick(nyt_s: str) -> dict:
+    today = today_et()
+    return run_dates([today + dt.timedelta(days=1), today], nyt_s, skip_existing=False, keep_empty=False)
+
+
 def cmd_backfill(nyt_s: str, refresh: bool) -> dict:
     stop_after = CONFIG["backfillStopAfterEmptyDays"]
     earliest = dt.date.fromisoformat(CONFIG["earliestDate"])
@@ -200,6 +206,7 @@ def cmd_backfill(nyt_s: str, refresh: bool) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="mode", required=True)
+    sub.add_parser("quick")
     sub.add_parser("daily")
     b = sub.add_parser("backfill")
     b.add_argument("--refresh", action="store_true", help="re-fetch days that already have files")
@@ -211,7 +218,9 @@ def main(argv=None) -> int:
 
     try:
         nyt_s = cookie()
-        if args.mode == "daily":
+        if args.mode == "quick":
+            counts = cmd_quick(nyt_s)
+        elif args.mode == "daily":
             counts = cmd_daily(nyt_s)
         elif args.mode == "backfill":
             counts = cmd_backfill(nyt_s, args.refresh)

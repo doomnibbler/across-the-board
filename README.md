@@ -5,8 +5,11 @@ head-to-heads, streaks, personal bests and trends.
 
 **Dashboard:** https://doomnibbler.github.io/across-the-board/
 
-Every two hours a GitHub Action saves the friends leaderboard (the same data as
-the Friends tab in the NYT Games app), rebuilds the stats and redeploys the page.
+A GitHub Action checks the friends leaderboard (the same data as the Friends
+tab in the NYT Games app) every 15 minutes for today's and tomorrow's puzzles,
+and redeploys the page whenever something changed. Twice a day it also
+re-checks the last few days to catch late solves. GitHub sometimes starts
+scheduled runs late, so new times usually show up within 15–30 minutes.
 Nothing runs on a phone or a computer.
 
 ## One-time setup
@@ -96,8 +99,8 @@ To fetch real data locally: `NYT_S='…' python scraper/fetch.py daily`
 ## Notes
 
 - This uses an unofficial, undocumented NYT API, so it could stop working if
-  NYT changes things. It makes a handful of requests every two hours, plus one
-  per day during a backfill.
+  NYT changes things. A quick check makes two requests, so that's under
+  200 a day, plus one per day during a backfill.
 - Fetching the way the NYT Games website does (no app request signing) is
   based on the notes in
   [theodoretliu/crossword-leaderboard](https://github.com/theodoretliu/crossword-leaderboard).

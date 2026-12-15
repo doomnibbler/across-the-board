@@ -2,15 +2,18 @@ name: Update stats
 
 on:
   schedule:
-    # Every two hours. Re-checks the last few days each time, so late solves
-    # and tomorrow's early-released puzzles get picked up.
-    - cron: "17 */2 * * *"
+    # Quick check of today and tomorrow every 15 minutes (off the top of the
+    # hour, when GitHub's scheduler is busiest).
+    - cron: "4-59/15 * * * *"
+    # Full check of the last few days twice a day, to catch late solves:
+    # 11:11 ET-ish and just after the evening puzzle release.
+    - cron: "11 4,16 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily = recent days; backfill = walk back through history; range = specific dates"
+        description: "daily = recent days; quick = today and tomorrow; backfill = walk back through history; range = specific dates"
         type: choice
-        options: [daily, backfill, range]
+        options: [daily, quick, backfill, range]
         default: daily
       start:
         description: "range only: first date (YYYY-MM-DD)"
@@ -38,6 +41,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.save.outputs.deploy }}
+    env:
+      # Frequent scheduled runs only redeploy when results changed.
+      QUICK: ${{ github.event_name == 'schedule' && github.event.schedule != '11 4,16 * * *' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -52,13 +60,14 @@ jobs:
         if: github.event_name != 'push'
         env:
           NYT_S: ${{ secrets.NYT_S }}
-          MODE: ${{ inputs.mode || 'daily' }}
+          MODE: ${{ inputs.mode || (env.QUICK == 'true' && 'quick') || 'daily' }}
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
           REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
         run: |
           case "$MODE" in
             daily)    python scraper/fetch.py daily ;;
+            quick)    python scraper/fetch.py quick ;;
             backfill) python scraper/fetch.py backfill $REFRESH ;;
             range)
               [[ "$START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && "$END" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] \
@@ -68,13 +77,16 @@ jobs:
           esac
 
       - name: Save new data
-        if: github.event_name != 'push'
+        id: save
         run: |
+          if [ "$QUICK" != "true" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; fi
+          [ "${{ github.event_name }}" = "push" ] && exit 0
           git add data/raw
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
           git config user.name "across-the-board bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Update puzzles $(TZ=America/New_York date +%Y-%m-%d)"
@@ -86,16 +98,19 @@ jobs:
           exit 1
 
       - name: Build stats
+        if: steps.save.outputs.deploy == 'true'
         run: |
           mkdir -p data/raw
           python stats/build_stats.py
 
       - uses: actions/upload-pages-artifact@v5
+        if: steps.save.outputs.deploy == 'true'
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
