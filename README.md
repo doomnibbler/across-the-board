@@ -29,6 +29,28 @@ Nothing runs on a phone or a computer.
    takes several minutes.
 5. Open the dashboard link above. After this, the schedule keeps it current.
 
+## The external timer
+
+GitHub's own scheduler is unreliable for small new repos and skips most
+runs. So a free [cron-job.org](https://cron-job.org) job starts the workflow
+every 15 minutes instead, with a `POST` to
+
+```
+https://api.github.com/repos/doomnibbler/across-the-board/actions/workflows/update.yml/dispatches
+```
+
+and the body `{"ref":"main","inputs":{"mode":"quick"}}`, using a fine-grained
+GitHub token limited to this repo with **Actions: Read and write**. The token
+lives only in cron-job.org. The GitHub schedule in the workflow stays as a
+backup and still runs the twice-daily full check.
+
+- **When the token expires,** cron-job.org's failure email is the warning:
+  make a new token the same way and paste it into the job's `Authorization`
+  header.
+- **The `X-GitHub-Api-Version: 2022-11-28` header** works until GitHub retires
+  that version (announced for March 2028). After that, switch it to the
+  current version listed in GitHub's REST API docs.
+
 ## When something breaks
 
 A failed run sends GitHub's usual email. The error message in the run log says
