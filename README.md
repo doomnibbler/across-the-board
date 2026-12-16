@@ -8,8 +8,8 @@ head-to-heads, streaks, personal bests and trends.
 A GitHub Action checks the friends leaderboard (the same data as the Friends
 tab in the NYT Games app) every 15 minutes for today's and tomorrow's puzzles,
 and redeploys the page whenever something changed. Twice a day it also
-re-checks the last few days to catch late solves. GitHub sometimes starts
-scheduled runs late, so new times usually show up within 15–30 minutes.
+re-checks the last few days to catch late solves. New times usually show up
+within about 15 minutes.
 Nothing runs on a phone or a computer.
 
 ## One-time setup
@@ -41,8 +41,11 @@ https://api.github.com/repos/doomnibbler/across-the-board/actions/workflows/upda
 
 and the body `{"ref":"main","inputs":{"mode":"quick"}}`, using a fine-grained
 GitHub token limited to this repo with **Actions: Read and write**. The token
-lives only in cron-job.org. The GitHub schedule in the workflow stays as a
-backup and still runs the twice-daily full check.
+lives only in cron-job.org.
+
+The twice-daily full check (mode `daily`) can be a second cron-job.org job
+with the body `{"ref":"main","inputs":{"mode":"daily"}}`. The workflow's own
+GitHub schedule also runs it, as a backup.
 
 - **When the token expires,** cron-job.org's failure email is the warning:
   make a new token the same way and paste it into the job's `Authorization`

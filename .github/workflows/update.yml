@@ -1,12 +1,11 @@
 name: Update stats
 
 on:
+  # The 15-minute quick checks come from cron-job.org (see README), because
+  # GitHub's scheduler skips most runs on small repos. GitHub's own schedule
+  # is only a backup for the twice-daily full check of the last few days,
+  # around 11am and 11pm Eastern.
   schedule:
-    # Quick check of today and tomorrow every 15 minutes (off the top of the
-    # hour, when GitHub's scheduler is busiest).
-    - cron: "4-59/15 * * * *"
-    # Full check of the last few days twice a day, to catch late solves:
-    # 11:11 ET-ish and just after the evening puzzle release.
     - cron: "11 4,16 * * *"
   workflow_dispatch:
     inputs:
@@ -44,9 +43,9 @@ jobs:
     outputs:
       deploy: ${{ steps.save.outputs.deploy }}
     env:
-      # Frequent scheduled runs only redeploy when results changed.
-      # A manual or external run with mode "quick" behaves the same way.
-      QUICK: ${{ (github.event_name == 'schedule' && github.event.schedule != '11 4,16 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'quick') }}
+      # Quick runs (from cron-job.org, or by hand with mode "quick") only
+      # redeploy when results changed.
+      QUICK: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'quick' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -61,7 +60,7 @@ jobs:
         if: github.event_name != 'push'
         env:
           NYT_S: ${{ secrets.NYT_S }}
-          MODE: ${{ inputs.mode || (env.QUICK == 'true' && 'quick') || 'daily' }}
+          MODE: ${{ inputs.mode || 'daily' }}
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
           REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
