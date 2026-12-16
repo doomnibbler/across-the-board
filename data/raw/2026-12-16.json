@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T18:58:30+00:00",
+ "fetchedAt": "2026-12-16T21:45:22+00:00",
  "printDate": "2026-12-16",
  "response": {
   "data": {
@@ -12,9 +12,18 @@
          "connections": {
           "numMistakes": 0
          },
-         "crosswordMidi": null,
-         "crosswordMini": null,
-         "spellingBee": null,
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 72
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 32
+         },
+         "spellingBee": {
+          "rank": "Genius",
+          "score": 75
+         },
          "wordle": {
           "numGuesses": 3,
           "win": true
@@ -61,8 +70,14 @@
     },
     "gameScores": {
      "connections": null,
-     "crosswordMidi": null,
-     "crosswordMini": null,
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 112
+     },
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 26
+     },
      "spellingBee": null,
      "wordle": {
       "numGuesses": 5,
