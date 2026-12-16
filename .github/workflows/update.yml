@@ -1,12 +1,9 @@
 name: Update stats
 
 on:
-  # The 15-minute quick checks come from cron-job.org (see README), because
-  # GitHub's scheduler skips most runs on small repos. GitHub's own schedule
-  # is only a backup for the twice-daily full check of the last few days,
-  # around 11am and 11pm Eastern.
-  schedule:
-    - cron: "11 4,16 * * *"
+  # No GitHub schedule: it skips most runs on small repos. cron-job.org
+  # starts this workflow instead (see README): mode "quick" every 15 minutes
+  # and mode "daily" twice a day.
   workflow_dispatch:
     inputs:
       mode:

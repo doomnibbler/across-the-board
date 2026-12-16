@@ -43,9 +43,10 @@ and the body `{"ref":"main","inputs":{"mode":"quick"}}`, using a fine-grained
 GitHub token limited to this repo with **Actions: Read and write**. The token
 lives only in cron-job.org.
 
-The twice-daily full check (mode `daily`) can be a second cron-job.org job
-with the body `{"ref":"main","inputs":{"mode":"daily"}}`. The workflow's own
-GitHub schedule also runs it, as a backup.
+A second cron-job.org job runs the full check (mode `daily`) twice a day, with
+the body `{"ref":"main","inputs":{"mode":"daily"}}`. The workflow has no GitHub
+schedule of its own, so if cron-job.org stops, updates stop. Its failure emails
+are the warning.
 
 - **When the token expires,** cron-job.org's failure email is the warning:
   make a new token the same way and paste it into the job's `Authorization`
