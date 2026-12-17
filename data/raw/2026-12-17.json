@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-17T17:15:43+00:00",
+ "fetchedAt": "2026-12-17T17:30:40+00:00",
  "printDate": "2026-12-17",
  "response": {
   "data": {
@@ -16,8 +16,14 @@
           "isGoldStar": true,
           "solveTimeSeconds": 105
          },
-         "crosswordMini": null,
-         "spellingBee": null,
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 38
+         },
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 328
+         },
          "wordle": {
           "numGuesses": 6,
           "win": true
