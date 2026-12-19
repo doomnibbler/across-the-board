@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-19T21:15:24+00:00",
+ "fetchedAt": "2026-12-19T21:30:27+00:00",
  "printDate": "2026-12-19",
  "response": {
   "data": {
@@ -21,8 +21,8 @@
           "solveTimeSeconds": 50
          },
          "spellingBee": {
-          "rank": "Genius",
-          "score": 117
+          "rank": "Queen Bee",
+          "score": 163
          },
          "wordle": {
           "numGuesses": 3,
@@ -70,10 +70,19 @@
     },
     "gameScores": {
      "connections": null,
-     "crosswordMidi": null,
-     "crosswordMini": null,
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 101
+     },
+     "crosswordMini": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 79
+     },
      "spellingBee": null,
-     "wordle": null
+     "wordle": {
+      "numGuesses": 5,
+      "win": true
+     }
     },
     "profile": {
      "gamesUsername": "Bea",
