@@ -1,0 +1,90 @@
+{
+ "fetchedAt": "2026-12-19T19:00:33+00:00",
+ "printDate": "2026-12-19",
+ "response": {
+  "data": {
+   "user": {
+    "friends": {
+     "edges": [
+      {
+       "node": {
+        "gameScores": {
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 140
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 50
+         },
+         "spellingBee": null,
+         "wordle": {
+          "numGuesses": 3,
+          "win": true
+         }
+        },
+        "profile": {
+         "gamesUsername": "Erica"
+        },
+        "regiId": "81688723",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Characters-2.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      },
+      {
+       "node": {
+        "gameScores": {
+         "connections": null,
+         "crosswordMidi": null,
+         "crosswordMini": null,
+         "spellingBee": null,
+         "wordle": null
+        },
+        "profile": {
+         "gamesUsername": "MelC"
+        },
+        "regiId": "125474715",
+        "setting": {
+         "games": {
+          "avatar": {
+           "value": "/Games-10.png"
+          }
+         }
+        }
+       },
+       "relationshipStatus": "FRIEND"
+      }
+     ]
+    },
+    "gameScores": {
+     "connections": null,
+     "crosswordMidi": null,
+     "crosswordMini": null,
+     "spellingBee": null,
+     "wordle": null
+    },
+    "profile": {
+     "gamesUsername": "Bea",
+     "username": null
+    },
+    "regiId": "76162579",
+    "setting": {
+     "games": {
+      "avatar": {
+       "value": "/Games-7.png"
+      }
+     }
+    }
+   }
+  }
+ }
+}
