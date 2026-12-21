@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-21T01:00:51+00:00",
+ "fetchedAt": "2026-12-21T01:15:42+00:00",
  "printDate": "2026-12-20",
  "response": {
   "data": {
@@ -15,8 +15,8 @@
          "crosswordMidi": null,
          "crosswordMini": null,
          "spellingBee": {
-          "rank": "Genius",
-          "score": 198
+          "rank": "Queen Bee",
+          "score": 230
          },
          "wordle": {
           "numGuesses": 5,
