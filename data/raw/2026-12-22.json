@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-22T17:30:48+00:00",
+ "fetchedAt": "2026-12-23T01:00:35+00:00",
  "printDate": "2026-12-22",
  "response": {
   "data": {
@@ -9,7 +9,9 @@
       {
        "node": {
         "gameScores": {
-         "connections": null,
+         "connections": {
+          "numMistakes": 0
+         },
          "crosswordMidi": null,
          "crosswordMini": null,
          "spellingBee": null,
