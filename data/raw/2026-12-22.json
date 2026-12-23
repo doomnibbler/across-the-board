@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-23T01:15:29+00:00",
+ "fetchedAt": "2026-12-23T01:30:28+00:00",
  "printDate": "2026-12-22",
  "response": {
   "data": {
@@ -20,7 +20,10 @@
           "isGoldStar": true,
           "solveTimeSeconds": 19
          },
-         "spellingBee": null,
+         "spellingBee": {
+          "rank": "Queen Bee",
+          "score": 138
+         },
          "wordle": {
           "numGuesses": 3,
           "win": true
