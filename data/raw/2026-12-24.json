@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-24T12:30:31+00:00",
+ "fetchedAt": "2026-12-24T12:45:24+00:00",
  "printDate": "2026-12-24",
  "response": {
   "data": {
@@ -56,7 +56,10 @@
     },
     "gameScores": {
      "connections": null,
-     "crosswordMidi": null,
+     "crosswordMidi": {
+      "isGoldStar": true,
+      "solveTimeSeconds": 96
+     },
      "crosswordMini": null,
      "spellingBee": null,
      "wordle": {
