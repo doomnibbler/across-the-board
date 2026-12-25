@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-25T12:00:33+00:00",
+ "fetchedAt": "2026-12-25T18:30:32+00:00",
  "printDate": "2026-12-25",
  "response": {
   "data": {
@@ -9,11 +9,22 @@
       {
        "node": {
         "gameScores": {
-         "connections": null,
-         "crosswordMidi": null,
-         "crosswordMini": null,
+         "connections": {
+          "numMistakes": 0
+         },
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 124
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 25
+         },
          "spellingBee": null,
-         "wordle": null
+         "wordle": {
+          "numGuesses": 5,
+          "win": true
+         }
         },
         "profile": {
          "gamesUsername": "Erica"
