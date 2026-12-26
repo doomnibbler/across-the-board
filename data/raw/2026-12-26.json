@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-26T18:45:25+00:00",
+ "fetchedAt": "2026-12-26T19:00:33+00:00",
  "printDate": "2026-12-26",
  "response": {
   "data": {
@@ -20,7 +20,10 @@
           "isGoldStar": true,
           "solveTimeSeconds": 69
          },
-         "spellingBee": null,
+         "spellingBee": {
+          "rank": "Genius",
+          "score": 214
+         },
          "wordle": {
           "numGuesses": 4,
           "win": true
