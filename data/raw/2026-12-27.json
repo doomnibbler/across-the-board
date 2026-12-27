@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-27T19:30:41+00:00",
+ "fetchedAt": "2026-12-27T19:45:25+00:00",
  "printDate": "2026-12-27",
  "response": {
   "data": {
@@ -21,8 +21,8 @@
           "solveTimeSeconds": 28
          },
          "spellingBee": {
-          "rank": "Amazing",
-          "score": 180
+          "rank": "Queen Bee",
+          "score": 267
          },
          "wordle": {
           "numGuesses": 3,
