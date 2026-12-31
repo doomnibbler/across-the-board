@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T15:45:27+00:00",
+ "fetchedAt": "2026-12-31T02:15:27+00:00",
  "printDate": "2026-12-30",
  "response": {
   "data": {
@@ -21,8 +21,8 @@
           "solveTimeSeconds": 29
          },
          "spellingBee": {
-          "rank": "Amazing",
-          "score": 135
+          "rank": "Genius",
+          "score": 223
          },
          "wordle": {
           "numGuesses": 4,
