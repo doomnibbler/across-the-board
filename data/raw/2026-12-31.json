@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T16:30:31+00:00",
+ "fetchedAt": "2026-12-31T16:45:27+00:00",
  "printDate": "2026-12-31",
  "response": {
   "data": {
@@ -12,9 +12,18 @@
          "connections": {
           "numMistakes": 0
          },
-         "crosswordMidi": null,
-         "crosswordMini": null,
-         "spellingBee": null,
+         "crosswordMidi": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 122
+         },
+         "crosswordMini": {
+          "isGoldStar": true,
+          "solveTimeSeconds": 14
+         },
+         "spellingBee": {
+          "rank": "Amazing",
+          "score": 125
+         },
          "wordle": {
           "numGuesses": 5,
           "win": true
